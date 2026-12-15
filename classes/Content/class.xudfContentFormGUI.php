@@ -105,6 +105,12 @@ class xudfContentFormGUI extends ilPropertyFormGUI
 
     public function fillForm(): void
     {
+        if ($this->parent_gui->getObject()->getSettings()->isShowOnlyOwnInput()
+            && !xudfLogEntry::existsFor($this->obj_id, $this->dic->user()->getId())
+        ) {
+            return;
+        }
+
         $udf_data = $this->dic->user()->getUserDefinedData();
         $values = [];
 

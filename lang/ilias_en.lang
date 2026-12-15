@@ -11,6 +11,8 @@ udf_field_type_51#:#Cascading
 show_infotab#:#Show Tab "Info"
 always_edit#:#Directly editable
 always_edit_info#:#Users dont need to turn on editmode if form is already filled completely
+show_only_own_input#:#Only show input from this UDF editor
+show_only_own_input_info#:#The form only shows the values from the user account if the user has already saved in this UDF editor. Otherwise the fields stay empty.
 delete_confirmation_text#:#Do you really want to delete the following element?
 msg_successfully_deleted#:#Element deleted successfully.
 msg_no_udfs#:#There are no user defined fields on this platform. These can be created in the user administration.
