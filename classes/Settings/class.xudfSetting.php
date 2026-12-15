@@ -117,6 +117,14 @@ class xudfSetting extends ActiveRecord
      */
     protected bool $show_only_own_input = false;
 
+    /**
+     * @con_has_field    true
+     * @con_fieldtype    integer
+     * @con_length       1
+     * @con_is_notnull   true
+     */
+    protected bool $show_current_value = false;
+
     public function getObjId(): int
     {
         return $this->obj_id;
@@ -246,5 +254,15 @@ Sie haben im Objekt „{{ object.getTitle }}“ die folgenden Angaben ausgewähl
     public function setShowOnlyOwnInput(bool $show_only_own_input): void
     {
         $this->show_only_own_input = $show_only_own_input;
+    }
+
+    public function isShowCurrentValue(): bool
+    {
+        return $this->show_current_value;
+    }
+
+    public function setShowCurrentValue(bool $show_current_value): void
+    {
+        $this->show_current_value = $show_current_value;
     }
 }

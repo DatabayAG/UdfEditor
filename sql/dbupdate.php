@@ -56,14 +56,5 @@ xudfSetting::updateDB();
 ?>
 <#9>
 <?php
-/** @var ilDBInterface $ilDB */
-
-if (!$ilDB->tableColumnExists(xudfSetting::DB_TABLE_NAME, 'show_only_own_input')) {
-    $ilDB->addTableColumn(xudfSetting::DB_TABLE_NAME, 'show_only_own_input', [
-        'type' => ilDBConstants::T_INTEGER,
-        'length' => 1,
-        'notnull' => true,
-        'default' => 0,
-    ]);
-}
+\xudfSetting::updateDB();
 ?>

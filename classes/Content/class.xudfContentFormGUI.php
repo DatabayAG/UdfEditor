@@ -108,6 +108,10 @@ class xudfContentFormGUI extends ilPropertyFormGUI
         if ($this->parent_gui->getObject()->getSettings()->isShowOnlyOwnInput()
             && !xudfLogEntry::existsFor($this->obj_id, $this->dic->user()->getId())
         ) {
+            if ($this->parent_gui->getObject()->getSettings()->isShowCurrentValue()) {
+                $this->appendCurrentlySetValues();
+            }
+
             return;
         }
 
@@ -166,5 +170,35 @@ class xudfContentFormGUI extends ilPropertyFormGUI
         xudfLogEntry::createNew($this->obj_id, $this->dic->user()->getId(), $log_values);
 
         return true;
+    }
+
+    private function appendCurrentlySetValues(): void
+    {
+        $udf_data = $this->dic->user()->getUserDefinedData();
+        $label = ilUdfEditorPlugin::getInstance()->txt('currently_set_value');
+
+        /** @var xudfContentElement $element */
+        foreach (xudfContentElement::where(['obj_id' => $this->obj_id, 'is_separator' => false])->get() as $element) {
+            $udf_field_id = $element->getUdfFieldId();
+            $current = $udf_data["f_$udf_field_id"] ?? '';
+            if ($current === '' || $current === null) {
+                continue;
+            }
+
+            if (is_array($current)) {
+                $current = implode(', ', $current);
+            }
+
+            $item = $this->getItemByPostVar((string) $udf_field_id) ?? $this->getItemByPostVar("udf_$udf_field_id");
+
+            if ($item === null) {
+                continue;
+            }
+
+            $current = ilLegacyFormElementsUtil::prepareFormOutput((string) $current);
+            $info = trim($item->getInfo());
+            $current_info = "$label: $current";
+            $item->setInfo($info !== '' ? "$info<br>$current_info" : $current_info);
+        }
     }
 }

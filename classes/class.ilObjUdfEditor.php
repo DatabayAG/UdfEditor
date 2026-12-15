@@ -80,6 +80,7 @@ class ilObjUdfEditor extends ilObjectPlugin
         $new_settings->setRedirectValue($old_settings->getRedirectValue());
         $new_settings->setAlwaysEdit($old_settings->isAlwaysEdit());
         $new_settings->setShowOnlyOwnInput($old_settings->isShowOnlyOwnInput());
+        $new_settings->setShowCurrentValue($old_settings->isShowCurrentValue());
         $new_settings->setIsOnline($old_settings->isOnline());
         $new_settings->update();
     }
