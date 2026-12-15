@@ -29,6 +29,7 @@ use ILIAS\Plugin\UdfEditor\Repository\LogEntryRepository;
 use ILIAS\Plugin\UdfEditor\Utils\UiUtil;
 use ILIAS\User\Context;
 use ILIAS\User\Profile\Profile;
+use ilLegacyFormElementsUtil;
 use ilPropertyFormGUI;
 use ilUdfEditorPlugin;
 use xudfContentGUI;
@@ -92,6 +93,16 @@ class ContentElementViewForm extends ilPropertyFormGUI
     {
         $values = [];
 
+        if ($this->parent_gui->getObject()->getSettings()->isShowOnlyOwnInput()
+            && !$this->log_entry_repo->existsFor($this->obj_id, $this->dic->user()->getId())
+        ) {
+            if ($this->parent_gui->getObject()->getSettings()->isShowCurrentValue()) {
+                $this->appendCurrentlySetValues();
+            }
+
+            return;
+        }
+
         foreach ($this->content_element_repo->readAllByObjId($this->obj_id) as $element) {
             $field = $element->getUserDefinedField();
             if (!$field) {
@@ -143,5 +154,37 @@ class ContentElementViewForm extends ilPropertyFormGUI
         ));
 
         return true;
+    }
+
+    private function appendCurrentlySetValues(): void
+    {
+        $label = $this->plugin->txt('currently_set_value');
+
+        foreach ($this->content_element_repo->readAllByObjId($this->obj_id) as $element) {
+            $field = $element->getUserDefinedField();
+            $post_var = $element->getUdfField();
+            if ($field === null || $post_var === null) {
+                continue;
+            }
+
+            $current = $field->retrieveValueFromUser($this->user);
+            if ($current === '' || $current === null) {
+                continue;
+            }
+
+            if (is_array($current)) {
+                $current = implode(', ', $current);
+            }
+
+            $item = $this->getItemByPostVar($post_var);
+            if ($item === null) {
+                continue;
+            }
+
+            $current = ilLegacyFormElementsUtil::prepareFormOutput((string) $current);
+            $info = trim($item->getInfo());
+            $current_info = "$label: $current";
+            $item->setInfo($info !== '' ? "$info<br>$current_info" : $current_info);
+        }
     }
 }

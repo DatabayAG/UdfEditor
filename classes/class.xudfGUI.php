@@ -21,6 +21,7 @@ declare(strict_types=1);
 use ILIAS\DI\Container;
 use ILIAS\HTTP\Wrapper\WrapperFactory;
 use ILIAS\Plugin\UdfEditor\Repository\ContentElementRepository;
+use ILIAS\Plugin\UdfEditor\Repository\LogEntryRepository;
 use ILIAS\Plugin\UdfEditor\Utils\UiUtil;
 use ILIAS\Refinery\Factory;
 use ILIAS\Plugin\UdfEditor\Libs\Notifications4Plugin\Notification\NotificationCtrl;
@@ -47,6 +48,7 @@ abstract class xudfGUI
     protected WrapperFactory $http_wrapper;
     protected Factory $refinery;
     protected ContentElementRepository $content_element_repo;
+    protected LogEntryRepository $log_entry_repo;
     protected UiUtil $ui_util;
 
     public function __construct(protected ilObjUdfEditorGUI $parent_gui)
@@ -64,6 +66,7 @@ abstract class xudfGUI
         $this->http_wrapper = $this->dic->http()->wrapper();
         $this->refinery = $this->dic->refinery();
         $this->content_element_repo = new ContentElementRepository();
+        $this->log_entry_repo = new LogEntryRepository();
         $this->ui_util = new UiUtil();
     }
 

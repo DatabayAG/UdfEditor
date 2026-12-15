@@ -34,6 +34,8 @@ class Settings
         private string $redirect_value = "",
         private string $notification_name = "",
         private bool $always_edit = false,
+        private bool $show_only_own_input = false,
+        private bool $show_current_value = false,
     ) {
     }
 
@@ -128,5 +130,25 @@ class Settings
     {
         $this->always_edit = $always_edit;
         return $this;
+    }
+
+    public function isShowOnlyOwnInput(): bool
+    {
+        return $this->show_only_own_input;
+    }
+
+    public function setShowOnlyOwnInput(bool $show_only_own_input): void
+    {
+        $this->show_only_own_input = $show_only_own_input;
+    }
+
+    public function isShowCurrentValue(): bool
+    {
+        return $this->show_current_value;
+    }
+
+    public function setShowCurrentValue(bool $show_current_value): void
+    {
+        $this->show_current_value = $show_current_value;
     }
 }
