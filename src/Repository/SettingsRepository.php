@@ -71,7 +71,9 @@ class SettingsRepository
                     "redirect_type" => [ilDBConstants::T_TEXT, $settings->getRedirectType()->value],
                     "redirect_value" => [ilDBConstants::T_TEXT, $settings->getRedirectValue()],
                     "notification_name" => [ilDBConstants::T_TEXT, $settings->getNotificationName()],
-                    "always_edit" => [ilDBConstants::T_INTEGER, $settings->isAlwaysEdit()]
+                    "always_edit" => [ilDBConstants::T_INTEGER, $settings->isAlwaysEdit()],
+                    "show_only_own_input" => [ilDBConstants::T_INTEGER, $settings->isShowOnlyOwnInput()],
+                    "show_current_value" => [ilDBConstants::T_INTEGER, $settings->isShowCurrentValue()],
                 ]
         ) === 1;
     }
@@ -88,7 +90,9 @@ class SettingsRepository
                     "redirect_type" => [ilDBConstants::T_TEXT, $settings->getRedirectType()->value],
                     "redirect_value" => [ilDBConstants::T_TEXT, $settings->getRedirectValue()],
                     "notification_name" => [ilDBConstants::T_TEXT, $settings->getNotificationName()],
-                    "always_edit" => [ilDBConstants::T_INTEGER, $settings->isAlwaysEdit()]
+                    "always_edit" => [ilDBConstants::T_INTEGER, $settings->isAlwaysEdit()],
+                    "show_only_own_input" => [ilDBConstants::T_INTEGER, $settings->isShowOnlyOwnInput()],
+                    "show_current_value" => [ilDBConstants::T_INTEGER, $settings->isShowCurrentValue()],
                 ],
             ["obj_id" => [ilDBConstants::T_INTEGER, $settings->getObjId()]]
         ) === 1;
@@ -140,6 +144,8 @@ class SettingsRepository
             $row["redirect_value"],
             $row["notification_name"],
             (bool) $row["always_edit"],
+            (bool) $row["show_only_own_input"],
+            (bool) $row["show_current_value"],
         );
     }
 }

@@ -322,4 +322,25 @@ class DBUpdateSteps implements ilDatabaseUpdateSteps
             ]);
         }
     }
+
+    public function step_8(): void
+    {
+        if (!$this->db->tableColumnExists(SettingsRepository::TABLE_NAME, "show_only_own_input")) {
+            $this->db->addTableColumn(SettingsRepository::TABLE_NAME, "show_only_own_input", [
+                "type" => ilDBConstants::T_INTEGER,
+                "length" => 1,
+                "notnull" => true,
+                "default" => 0,
+            ]);
+        }
+
+        if (!$this->db->tableColumnExists(SettingsRepository::TABLE_NAME, "show_current_value")) {
+            $this->db->addTableColumn(SettingsRepository::TABLE_NAME, "show_current_value", [
+                "type" => ilDBConstants::T_INTEGER,
+                "length" => 1,
+                "notnull" => true,
+                "default" => 0,
+            ]);
+        }
+    }
 }

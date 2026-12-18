@@ -76,7 +76,12 @@ class xudfContentGUI extends xudfGUI
 
     protected function index(): void
     {
-        $editable = $this->getObject()->getSettings()->isAlwaysEdit();
+        $editable = $this->getObject()->getSettings()->isAlwaysEdit()
+            || (
+                $this->getObject()->getSettings()->isShowOnlyOwnInput()
+                && !$this->log_entry_repo->existsFor($this->getObjId(), $this->dic->user()->getId())
+            );
+
         $content_elements = $this->content_element_repo->readAllByObjId($this->getObjId(), true);
 
         $edit = $this->http_wrapper->query()->retrieve(

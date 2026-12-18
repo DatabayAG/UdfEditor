@@ -7,6 +7,12 @@ udf_field#:#UDF
 show_infotab#:#Tab "Info" anzeigen
 always_edit#:#Direkt bearbeitbar
 always_edit_info#:#Wenn alle Felder bereits gefüllt sind, entfällt das Einschalten des Bearbeitungsmodus
+show_only_own_input#:#Nur Eingaben aus diesem UDF-Editor anzeigen
+show_only_own_input_info#:#Das Formular zeigt die Werte aus dem Benutzerkonto nur an, wenn der Benutzer in diesem UDF-Editor bereits gespeichert hat. Andernfalls bleiben die Felder leer.
+show_only_own_input_info_warning#:#Ein neu eingegebener Wert überschreibt den Wert, der bereits aus einem anderen Objekt im Benutzerkonto gespeichert ist.
+show_current_value#:#Aktuell gesetzten Wert anzeigen
+show_current_value_info#:#Zeigt unter dem leeren Feld den Wert an, der bereits im Benutzerkonto gespeichert ist.
+currently_set_value#:#Aktuell gesetzter Wert
 delete_confirmation_text#:#Sind Sie sicher, dass Sie folgendes Element löschen möchten?
 msg_successfully_deleted#:#Element erfolgreich gelöscht.
 msg_no_udfs#:#Auf dieser Plattform existieren noch keine Benutzerdefinierten Felder. Diese können in der Benutzeradministration erstellt werden.

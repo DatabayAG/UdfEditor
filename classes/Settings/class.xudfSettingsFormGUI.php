@@ -32,6 +32,8 @@ class xudfSettingsFormGUI extends ilPropertyFormGUI
     public const string F_ONLINE = "online";
     public const string F_SHOW_INFOTAB = "show_infotab";
     public const string F_ALWAYS_EDIT = "always_edit";
+    public const string F_SHOW_ONLY_OWN_INPUT = "show_only_own_input";
+    public const string F_SHOW_CURRENT_VALUE = "show_current_value";
     public const string F_MAIL_NOTIFICATION = "mail_notification";
     public const string F_ADDITIONAL_NOTIFICATION = "additional_notification";
     public const string F_REDIRECT_TYPE = "redirect_type";
@@ -91,6 +93,20 @@ class xudfSettingsFormGUI extends ilPropertyFormGUI
         $edit_mode->setInfo($this->pl->txt(self::F_ALWAYS_EDIT . "_info"));
         $this->addItem($edit_mode);
 
+        // Configure Show only own input
+        $input = new ilCheckboxInputGUI($this->pl->txt(self::F_SHOW_ONLY_OWN_INPUT), self::F_SHOW_ONLY_OWN_INPUT);
+        $input->setInfo(
+            $this->pl->txt(self::F_SHOW_ONLY_OWN_INPUT . "_info")
+            . sprintf('<br><span class="warning">%s</span>', $this->pl->txt("show_only_own_input_info_warning")),
+        );
+        $show_current_value = new ilCheckboxInputGUI(
+            $this->pl->txt(self::F_SHOW_CURRENT_VALUE),
+            self::F_SHOW_CURRENT_VALUE,
+        );
+        $show_current_value->setInfo($this->pl->txt(self::F_SHOW_CURRENT_VALUE . "_info"));
+        $input->addSubItem($show_current_value);
+        $this->addItem($input);
+
         // MAIL NOTIFICATION
         $mail_notification = new ilCheckboxInputGUI($this->pl->txt(self::F_MAIL_NOTIFICATION), self::F_MAIL_NOTIFICATION);
         $mail_notification->setInfo($this->pl->txt(self::F_MAIL_NOTIFICATION . "_info"));
@@ -141,6 +157,8 @@ class xudfSettingsFormGUI extends ilPropertyFormGUI
             self::F_ONLINE => $this->xudf_setting->isOnline(),
             self::F_SHOW_INFOTAB => $this->xudf_setting->isShowInfoTab(),
             self::F_ALWAYS_EDIT => $this->xudf_setting->isAlwaysEdit(),
+            self::F_SHOW_ONLY_OWN_INPUT => $this->xudf_setting->isShowOnlyOwnInput(),
+            self::F_SHOW_CURRENT_VALUE => $this->xudf_setting->isShowCurrentValue(),
             self::F_MAIL_NOTIFICATION => $this->xudf_setting->isMailNotification(),
             self::F_ADDITIONAL_NOTIFICATION => $this->xudf_setting->getAdditionalNotification(),
             self::F_REDIRECT_TYPE => $this->xudf_setting->getRedirectType()->value
@@ -166,6 +184,10 @@ class xudfSettingsFormGUI extends ilPropertyFormGUI
         $this->xudf_setting->setIsOnline((bool) $this->getInput(self::F_ONLINE));
         $this->xudf_setting->setShowInfoTab((bool) $this->getInput(self::F_SHOW_INFOTAB));
         $this->xudf_setting->setAlwaysEdit((bool) $this->getInput(self::F_ALWAYS_EDIT));
+        $this->xudf_setting->setShowOnlyOwnInput((bool) $this->getInput(self::F_SHOW_ONLY_OWN_INPUT));
+        if ($this->xudf_setting->isShowOnlyOwnInput()) {
+            $this->xudf_setting->setShowCurrentValue((bool) $this->getInput(self::F_SHOW_CURRENT_VALUE));
+        }
         $this->xudf_setting->setMailNotification((bool) $this->getInput(self::F_MAIL_NOTIFICATION));
         $this->xudf_setting->setAdditionalNotification($this->getInput(self::F_ADDITIONAL_NOTIFICATION));
         $this->xudf_setting->setRedirectType(RedirectType::tryFrom($this->getInput(self::F_REDIRECT_TYPE)) ?? RedirectType::STAY_IN_FORM);
