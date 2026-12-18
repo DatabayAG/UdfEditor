@@ -54,3 +54,7 @@ xudfSetting::updateDB();
 <?php
 \xudfSetting::updateDB();
 ?>
+<#9>
+<?php
+\xudfSetting::updateDB();
+?>

@@ -138,4 +138,9 @@ class xudfLogEntry extends ActiveRecord
 
         return parent::wakeUp($field_name, $field_value);
     }
+
+    public static function existsFor(int $obj_id, int $usr_id): bool
+    {
+        return self::where(['obj_id' => $obj_id, 'usr_id' => $usr_id])->hasSets();
+    }
 }
