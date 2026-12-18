@@ -158,7 +158,7 @@ class ContentElementViewForm extends ilPropertyFormGUI
 
     private function appendCurrentlySetValues(): void
     {
-        $label = $this->plugin->txt('currently_set_value');
+        $label = $this->plugin->txt("currently_set_value");
 
         foreach ($this->content_element_repo->readAllByObjId($this->obj_id) as $element) {
             $field = $element->getUserDefinedField();
@@ -168,12 +168,12 @@ class ContentElementViewForm extends ilPropertyFormGUI
             }
 
             $current = $field->retrieveValueFromUser($this->user);
-            if ($current === '' || $current === null) {
+            if ($current === "" || $current === null) {
                 continue;
             }
 
             if (is_array($current)) {
-                $current = implode(', ', $current);
+                $current = implode(", ", $current);
             }
 
             $item = $this->getItemByPostVar($post_var);
@@ -184,7 +184,7 @@ class ContentElementViewForm extends ilPropertyFormGUI
             $current = ilLegacyFormElementsUtil::prepareFormOutput((string) $current);
             $info = trim($item->getInfo());
             $current_info = "$label: $current";
-            $item->setInfo($info !== '' ? "$info<br>$current_info" : $current_info);
+            $item->setInfo($info !== "" ? "$info<br>$current_info" : $current_info);
         }
     }
 }

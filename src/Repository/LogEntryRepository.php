@@ -175,12 +175,12 @@ class LogEntryRepository
     public function existsFor(int $obj_id, int $usr_id): bool
     {
         $result = $this->db->queryF(
-            'SELECT EXISTS(SELECT 1 FROM ' . self::TABLE_NAME . ' WHERE obj_id = %s AND usr_id = %s) AS does_exist',
+            "SELECT EXISTS(SELECT 1 FROM " . self::TABLE_NAME . " WHERE obj_id = %s AND usr_id = %s) AS does_exist",
             [ilDBConstants::T_INTEGER, ilDBConstants::T_INTEGER],
             [$obj_id, $usr_id]
         );
 
-        return (bool) $this->db->fetchAssoc($result)['does_exist'];
+        return (bool) $this->db->fetchAssoc($result)["does_exist"];
     }
 
     private function map(array $row): LogEntry

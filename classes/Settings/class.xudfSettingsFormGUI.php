@@ -32,8 +32,8 @@ class xudfSettingsFormGUI extends ilPropertyFormGUI
     public const string F_ONLINE = "online";
     public const string F_SHOW_INFOTAB = "show_infotab";
     public const string F_ALWAYS_EDIT = "always_edit";
-    public const string F_SHOW_ONLY_OWN_INPUT = 'show_only_own_input';
-    public const string F_SHOW_CURRENT_VALUE = 'show_current_value';
+    public const string F_SHOW_ONLY_OWN_INPUT = "show_only_own_input";
+    public const string F_SHOW_CURRENT_VALUE = "show_current_value";
     public const string F_MAIL_NOTIFICATION = "mail_notification";
     public const string F_ADDITIONAL_NOTIFICATION = "additional_notification";
     public const string F_REDIRECT_TYPE = "redirect_type";
@@ -96,14 +96,14 @@ class xudfSettingsFormGUI extends ilPropertyFormGUI
         // Configure Show only own input
         $input = new ilCheckboxInputGUI($this->pl->txt(self::F_SHOW_ONLY_OWN_INPUT), self::F_SHOW_ONLY_OWN_INPUT);
         $input->setInfo(
-            $this->pl->txt(self::F_SHOW_ONLY_OWN_INPUT . '_info')
-            . sprintf('<br><span class="warning">%s</span>', $this->pl->txt('show_only_own_input_info_warning')),
+            $this->pl->txt(self::F_SHOW_ONLY_OWN_INPUT . "_info")
+            . sprintf('<br><span class="warning">%s</span>', $this->pl->txt("show_only_own_input_info_warning")),
         );
         $show_current_value = new ilCheckboxInputGUI(
             $this->pl->txt(self::F_SHOW_CURRENT_VALUE),
             self::F_SHOW_CURRENT_VALUE,
         );
-        $show_current_value->setInfo($this->pl->txt(self::F_SHOW_CURRENT_VALUE . '_info'));
+        $show_current_value->setInfo($this->pl->txt(self::F_SHOW_CURRENT_VALUE . "_info"));
         $input->addSubItem($show_current_value);
         $this->addItem($input);
 
